@@ -87,50 +87,50 @@ The application will be available at `http://localhost:5173`
 
 ## Available Commands
 
-| Command | Description |
-|---------|-------------|
-| \`bun run dev\` | Start development server |
-| \`bun run build\` | Build for production |
+| Command             | Description                      |
+| ------------------- | -------------------------------- |
+| \`bun run dev\`     | Start development server         |
+| \`bun run build\`   | Build for production             |
 | \`bun run preview\` | Preview production build locally |
-| \`bun run test\` | Run tests |
-| \`bun run test:ui\` | Run tests with UI |
-| \`bun run lint\` | Lint code with ESLint |
-| \`bun run format\` | Format code with Prettier |
-| \`bun run deploy\` | Build and deploy to Vercel |
+| \`bun run test\`    | Run tests                        |
+| \`bun run test:ui\` | Run tests with UI                |
+| \`bun run lint\`    | Lint code with ESLint            |
+| \`bun run format\`  | Format code with Prettier        |
+| \`bun run deploy\`  | Build and deploy to Vercel       |
 
 ## Project Structure
 
 \`\`\`
 mobile-dwellings/
 ├── .github/
-│   └── workflows/
-│       └── deploy.yml          # GitHub Actions CI/CD
-├── public/                     # Static assets
-├── screenshots/                # Design reference screenshots
+│ └── workflows/
+│ └── deploy.yml # GitHub Actions CI/CD
+├── public/ # Static assets
+├── screenshots/ # Design reference screenshots
 ├── src/
-│   ├── components/
-│   │   ├── layout/            # Header, Footer, Layout
-│   │   ├── home/              # Video grid and cards
-│   │   ├── marketplace/       # Rig listings (future)
-│   │   ├── forms/             # Form components (future)
-│   │   └── admin/             # Admin dashboard (future)
-│   ├── pages/
-│   │   ├── Home.tsx           # Main homepage with all sections
-│   │   └── admin/             # Admin pages (future)
-│   ├── lib/
-│   │   ├── supabase.ts        # Supabase client
-│   │   └── types.ts           # TypeScript type definitions
-│   ├── hooks/                 # Custom React hooks (future)
-│   ├── test/
-│   │   └── setup.ts           # Test configuration
-│   ├── App.tsx
-│   ├── main.tsx
-│   └── index.css              # Global styles + Tailwind
+│ ├── components/
+│ │ ├── layout/ # Header, Footer, Layout
+│ │ ├── home/ # Video grid and cards
+│ │ ├── marketplace/ # Rig listings (future)
+│ │ ├── forms/ # Form components (future)
+│ │ └── admin/ # Admin dashboard (future)
+│ ├── pages/
+│ │ ├── Home.tsx # Main homepage with all sections
+│ │ └── admin/ # Admin pages (future)
+│ ├── lib/
+│ │ ├── supabase.ts # Supabase client
+│ │ └── types.ts # TypeScript type definitions
+│ ├── hooks/ # Custom React hooks (future)
+│ ├── test/
+│ │ └── setup.ts # Test configuration
+│ ├── App.tsx
+│ ├── main.tsx
+│ └── index.css # Global styles + Tailwind
 ├── supabase/
-│   └── migrations/
-│       └── 001_initial_schema.sql  # Database schema
-├── .env.example                # Environment variables template
-├── PLAN.md                     # Full implementation plan
+│ └── migrations/
+│ └── 001_initial_schema.sql # Database schema
+├── .env.example # Environment variables template
+├── PLAN.md # Full implementation plan
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
@@ -143,14 +143,17 @@ mobile-dwellings/
 ### Tables
 
 **videos**
+
 - Stores YouTube video metadata for the homepage grid
 - Fields: title, description, youtube_url, thumbnail_url, view_count, is_published, order_index
 
 **rig_listings**
+
 - Mobile dwelling marketplace listings
 - Fields: owner info, rig details, price, images, external listing URL, approval status
 
 **featured_submissions**
+
 - User submissions for getting featured
 - Fields: contact info, dwelling type, story, photos, review status
 
@@ -179,6 +182,7 @@ See `supabase/migrations/001_initial_schema.sql` for complete schema details and
 ### Backend (Supabase)
 
 Your Supabase project is already deployed in the cloud. Just ensure:
+
 - Database migrations are run
 - Storage buckets are configured
 - RLS policies are active
@@ -187,15 +191,16 @@ Your Supabase project is already deployed in the cloud. Just ensure:
 
 Configure these secrets in your GitHub repository (Settings > Secrets and variables > Actions):
 
-| Secret Name | Description | How to Get It |
-|-------------|-------------|---------------|
-| \`VERCEL_TOKEN\` | Vercel deployment token | Vercel Account Settings > Tokens |
-| \`VERCEL_ORG_ID\` | Vercel organization ID | Run \`vercel\` CLI and check \`.vercel/project.json\` |
-| \`VERCEL_PROJECT_ID\` | Vercel project ID | Run \`vercel\` CLI and check \`.vercel/project.json\` |
-| \`VITE_SUPABASE_URL\` | Supabase project URL | Supabase Project Settings > API |
-| \`VITE_SUPABASE_ANON_KEY\` | Supabase anon key | Supabase Project Settings > API |
+| Secret Name                | Description             | How to Get It                                         |
+| -------------------------- | ----------------------- | ----------------------------------------------------- |
+| \`VERCEL_TOKEN\`           | Vercel deployment token | Vercel Account Settings > Tokens                      |
+| \`VERCEL_ORG_ID\`          | Vercel organization ID  | Run \`vercel\` CLI and check \`.vercel/project.json\` |
+| \`VERCEL_PROJECT_ID\`      | Vercel project ID       | Run \`vercel\` CLI and check \`.vercel/project.json\` |
+| \`VITE_SUPABASE_URL\`      | Supabase project URL    | Supabase Project Settings > API                       |
+| \`VITE_SUPABASE_ANON_KEY\` | Supabase anon key       | Supabase Project Settings > API                       |
 
 The GitHub Actions workflow will:
+
 1. Run linting and tests on every push/PR
 2. Build and deploy to Vercel on pushes to `main` branch
 
@@ -214,6 +219,7 @@ WHERE email = 'admin@example.com';
 \`\`\`
 
 Admin features include:
+
 - Approve/reject featured submissions
 - Manage rig listings
 - Add/edit/reorder videos
@@ -223,15 +229,15 @@ Admin features include:
 
 ### Required for Development
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| \`VITE_SUPABASE_URL\` | Supabase project URL | \`https://abc123.supabase.co\` |
-| \`VITE_SUPABASE_ANON_KEY\` | Supabase anonymous key | \`eyJhbGci....\` |
+| Variable                   | Description            | Example                        |
+| -------------------------- | ---------------------- | ------------------------------ |
+| \`VITE_SUPABASE_URL\`      | Supabase project URL   | \`https://abc123.supabase.co\` |
+| \`VITE_SUPABASE_ANON_KEY\` | Supabase anonymous key | \`eyJhbGci....\`               |
 
 ### Optional
 
-| Variable | Description | Example |
-|----------|-------------|---------|
+| Variable                           | Description                   | Example          |
+| ---------------------------------- | ----------------------------- | ---------------- |
 | \`VITE_SUPABASE_SERVICE_ROLE_KEY\` | Admin-level access (dev only) | \`eyJhbGci....\` |
 
 **⚠️ Never commit your `.env` file or service role key to version control!**
@@ -258,6 +264,7 @@ Admin features include:
 ## Design
 
 The site design follows a clean, modern aesthetic:
+
 - **Primary Color**: Yellow/Gold (#F4C430)
 - **Typography**: Sans-serif fonts, bold headers
 - **Layout**: Responsive 3-column grid on desktop, 1-column on mobile
@@ -281,6 +288,7 @@ MIT License - see LICENSE file for details
 ## Support
 
 For questions or support:
+
 - Open an issue on GitHub
 - Contact: [your-email@example.com]
 
