@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:mobiledwellings.figma.site)",
+      "Bash(bun create:*)",
+      "Bash(~/.bun/bin/bun create:*)",
+      "Bash(bun:*)"
+    ]
+  }
+}
