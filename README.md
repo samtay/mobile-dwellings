@@ -198,11 +198,14 @@ Configure these secrets in your GitHub repository (Settings > Secrets and variab
 | `VERCEL_PROJECT_ID` | Vercel project ID | Run `vercel` CLI and check `.vercel/project.json` |
 | `VITE_SUPABASE_URL` | Supabase project URL | Supabase Project Settings > API |
 | `VITE_SUPABASE_ANON_KEY` | Supabase anon key | Supabase Project Settings > API |
+| `SUPABASE_ACCESS_TOKEN` | Supabase CLI access token | Supabase Account > Access Tokens > Generate New Token |
+| `SUPABASE_PROJECT_REF` | Supabase project reference ID | Supabase Project Settings > General (the project ref in your URL) |
 
 The GitHub Actions workflow will:
 
 1. Run linting and tests on every push/PR
-2. Build and deploy to Vercel on pushes to `main` branch
+2. Run database migrations on pushes to `main` branch
+3. Build and deploy to Vercel on pushes to `main` branch
 
 ## Admin Access
 
