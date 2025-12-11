@@ -34,16 +34,16 @@ Before you begin, ensure you have installed:
 
 ### 1. Clone the Repository
 
-\`\`\`bash
+```bash
 git clone https://github.com/yourusername/mobile-dwellings.git
 cd mobile-dwellings
-\`\`\`
+```
 
 ### 2. Install Dependencies
 
-\`\`\`bash
+```bash
 bun install
-\`\`\`
+```
 
 ### 3. Set Up Supabase
 
@@ -55,16 +55,16 @@ bun install
 
 #### Configure Environment Variables:
 
-\`\`\`bash
+```bash
 cp .env.example .env
-\`\`\`
+```
 
-Update \`.env\` with your Supabase credentials:
+Update `.env` with your Supabase credentials:
 
-\`\`\`env
+```env
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key
-\`\`\`
+```
 
 #### Run Database Migrations:
 
@@ -72,71 +72,71 @@ You can run the migration manually in the Supabase SQL Editor:
 
 1. Go to your Supabase project dashboard
 2. Navigate to the SQL Editor
-3. Copy the contents of \`supabase/migrations/001_initial_schema.sql\`
+3. Copy the contents of `supabase/migrations/001_initial_schema.sql`
 4. Paste and execute in the SQL Editor
 
 This will create all necessary tables, RLS policies, and storage buckets.
 
 ### 4. Start Development Server
 
-\`\`\`bash
+```bash
 bun run dev
-\`\`\`
+```
 
 The application will be available at `http://localhost:5173`
 
 ## Available Commands
 
-| Command             | Description                      |
-| ------------------- | -------------------------------- |
-| \`bun run dev\`     | Start development server         |
-| \`bun run build\`   | Build for production             |
-| \`bun run preview\` | Preview production build locally |
-| \`bun run test\`    | Run tests                        |
-| \`bun run test:ui\` | Run tests with UI                |
-| \`bun run lint\`    | Lint code with ESLint            |
-| \`bun run format\`  | Format code with Prettier        |
-| \`bun run deploy\`  | Build and deploy to Vercel       |
+| Command | Description |
+|---------|-------------|
+| `bun run dev` | Start development server |
+| `bun run build` | Build for production |
+| `bun run preview` | Preview production build locally |
+| `bun run test` | Run tests |
+| `bun run test:ui` | Run tests with UI |
+| `bun run lint` | Lint code with ESLint |
+| `bun run format` | Format code with Prettier |
+| `bun run deploy` | Build and deploy to Vercel |
 
 ## Project Structure
 
-\`\`\`
+```
 mobile-dwellings/
 ├── .github/
-│ └── workflows/
-│ └── deploy.yml # GitHub Actions CI/CD
-├── public/ # Static assets
-├── screenshots/ # Design reference screenshots
+│   └── workflows/
+│       └── deploy.yml          # GitHub Actions CI/CD
+├── public/                     # Static assets
+├── screenshots/                # Design reference screenshots
 ├── src/
-│ ├── components/
-│ │ ├── layout/ # Header, Footer, Layout
-│ │ ├── home/ # Video grid and cards
-│ │ ├── marketplace/ # Rig listings (future)
-│ │ ├── forms/ # Form components (future)
-│ │ └── admin/ # Admin dashboard (future)
-│ ├── pages/
-│ │ ├── Home.tsx # Main homepage with all sections
-│ │ └── admin/ # Admin pages (future)
-│ ├── lib/
-│ │ ├── supabase.ts # Supabase client
-│ │ └── types.ts # TypeScript type definitions
-│ ├── hooks/ # Custom React hooks (future)
-│ ├── test/
-│ │ └── setup.ts # Test configuration
-│ ├── App.tsx
-│ ├── main.tsx
-│ └── index.css # Global styles + Tailwind
+│   ├── components/
+│   │   ├── layout/            # Header, Footer, Layout
+│   │   ├── home/              # Video grid and cards
+│   │   ├── marketplace/       # Rig listings (future)
+│   │   ├── forms/             # Form components (future)
+│   │   └── admin/             # Admin dashboard (future)
+│   ├── pages/
+│   │   ├── Home.tsx           # Main homepage with all sections
+│   │   └── admin/             # Admin pages (future)
+│   ├── lib/
+│   │   ├── supabase.ts        # Supabase client
+│   │   └── types.ts           # TypeScript type definitions
+│   ├── hooks/                 # Custom React hooks (future)
+│   ├── test/
+│   │   └── setup.ts           # Test configuration
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css              # Global styles + Tailwind
 ├── supabase/
-│ └── migrations/
-│ └── 001_initial_schema.sql # Database schema
-├── .env.example # Environment variables template
-├── PLAN.md # Full implementation plan
+│   └── migrations/
+│       └── 001_initial_schema.sql  # Database schema
+├── .env.example                # Environment variables template
+├── PLAN.md                     # Full implementation plan
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
 ├── tailwind.config.js
 └── README.md
-\`\`\`
+```
 
 ## Database Schema
 
@@ -174,8 +174,8 @@ See `supabase/migrations/001_initial_schema.sql` for complete schema details and
    - Vercel will auto-detect Vite configuration
 
 2. **Configure Environment Variables** in Vercel Dashboard:
-   - \`VITE_SUPABASE_URL\`
-   - \`VITE_SUPABASE_ANON_KEY\`
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
 
 3. **Deploy**: Push to `main` branch to trigger automatic deployment
 
@@ -191,13 +191,13 @@ Your Supabase project is already deployed in the cloud. Just ensure:
 
 Configure these secrets in your GitHub repository (Settings > Secrets and variables > Actions):
 
-| Secret Name                | Description             | How to Get It                                         |
-| -------------------------- | ----------------------- | ----------------------------------------------------- |
-| \`VERCEL_TOKEN\`           | Vercel deployment token | Vercel Account Settings > Tokens                      |
-| \`VERCEL_ORG_ID\`          | Vercel organization ID  | Run \`vercel\` CLI and check \`.vercel/project.json\` |
-| \`VERCEL_PROJECT_ID\`      | Vercel project ID       | Run \`vercel\` CLI and check \`.vercel/project.json\` |
-| \`VITE_SUPABASE_URL\`      | Supabase project URL    | Supabase Project Settings > API                       |
-| \`VITE_SUPABASE_ANON_KEY\` | Supabase anon key       | Supabase Project Settings > API                       |
+| Secret Name | Description | How to Get It |
+|-------------|-------------|---------------|
+| `VERCEL_TOKEN` | Vercel deployment token | Vercel Account Settings > Tokens |
+| `VERCEL_ORG_ID` | Vercel organization ID | Run `vercel` CLI and check `.vercel/project.json` |
+| `VERCEL_PROJECT_ID` | Vercel project ID | Run `vercel` CLI and check `.vercel/project.json` |
+| `VITE_SUPABASE_URL` | Supabase project URL | Supabase Project Settings > API |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon key | Supabase Project Settings > API |
 
 The GitHub Actions workflow will:
 
@@ -211,12 +211,12 @@ To create an admin user:
 1. Create a regular user through Supabase Auth UI
 2. In Supabase SQL Editor, run:
 
-\`\`\`sql
+```sql
 -- Add admin role to user (replace email)
 UPDATE auth.users
 SET raw_app_meta_data = raw_app_meta_data || '{"role": "admin"}'
 WHERE email = 'admin@example.com';
-\`\`\`
+```
 
 Admin features include:
 
@@ -229,27 +229,27 @@ Admin features include:
 
 ### Required for Development
 
-| Variable                   | Description            | Example                        |
-| -------------------------- | ---------------------- | ------------------------------ |
-| \`VITE_SUPABASE_URL\`      | Supabase project URL   | \`https://abc123.supabase.co\` |
-| \`VITE_SUPABASE_ANON_KEY\` | Supabase anonymous key | \`eyJhbGci....\`               |
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `VITE_SUPABASE_URL` | Supabase project URL | `https://abc123.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anonymous key | `eyJhbGci....` |
 
 ### Optional
 
-| Variable                           | Description                   | Example          |
-| ---------------------------------- | ----------------------------- | ---------------- |
-| \`VITE_SUPABASE_SERVICE_ROLE_KEY\` | Admin-level access (dev only) | \`eyJhbGci....\` |
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `VITE_SUPABASE_SERVICE_ROLE_KEY` | Admin-level access (dev only) | `eyJhbGci....` |
 
 **⚠️ Never commit your `.env` file or service role key to version control!**
 
 ## Development Workflow
 
-1. **Create a feature branch**: \`git checkout -b feature/my-feature\`
+1. **Create a feature branch**: `git checkout -b feature/my-feature`
 2. **Make changes** and test locally
-3. **Run linting**: \`bun run lint\`
-4. **Run tests**: \`bun run test\`
-5. **Commit changes**: \`git commit -m "Add feature"\`
-6. **Push to GitHub**: \`git push origin feature/my-feature\`
+3. **Run linting**: `bun run lint`
+4. **Run tests**: `bun run test`
+5. **Commit changes**: `git commit -m "Add feature"`
+6. **Push to GitHub**: `git push origin feature/my-feature`
 7. **Create Pull Request** - GitHub Actions will run CI checks
 8. **Merge to main** - Automatic deployment to Vercel
 
